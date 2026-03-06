@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neuromorphic Engineering & BCI Research Lab</title>
+    <meta name="description"
+        content="A futuristic interactive AI laboratory exploring Neuromorphic Computing, BCI, and Spiking Neural Networks.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="particle-overlay"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="glass-nav">
+        <div class="nav-brand">
+            <i data-lucide="brain-circuit" class="brand-icon"></i>
+            <span>NeuroLab OS</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">Facility</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#brain-sim">Model 3D</a></li>
+            <li><a href="#snn-sim">SNN Simulator</a></li>
+            <li><a href="#bci-games">BCI Games</a></li>
+        </ul>
+        <button class="nav-btn">System Menu <i data-lucide="menu"></i></button>
+    </nav>
+
+    <main>
+        <!-- SECTION 1: Hero Landing Page -->
+        <section id="hero" class="hero-section">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-content glass-card">
+                <div class="badge">SYSTEM ONLINE // VER. 9.4.2</div>
+                <h1 class="glitch-text" data-text="Neuromorphic Engineering:">Neuromorphic Engineering:</h1>
+                <h2 class="sub-title">Brain-Inspired Computing</h2>
+                <p>Exploring the Future of Artificial Intelligence through Brain-Computer Interfaces.</p>
+
+                <div class="hero-actions">
+                    <a href="#research" class="btn primary-btn"><i data-lucide="microscope"></i> Explore Systems</a>
+                    <a href="#bci-games" class="btn secondary-btn"><i data-lucide="gamepad-2"></i> Try BCI Games</a>
+                    <a href="#snn-sim" class="btn outline-btn"><i data-lucide="activity"></i> Launch Simulator</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>SCROLL TO INITIATE</span>
+                <i data-lucide="chevrons-down"></i>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Research Article -->
+        <section id="research" class="article-section">
+            <div class="container layout-grid">
+                <article class="glass-card article-content">
+                    <h2 class="section-title"><i data-lucide="book-open"></i> Neuromorphic Engineering: Brain-Inspired
+                        Computing for the Future of AI</h2>
+                    <p class="lead">Neuromorphic engineering is a highly interdisciplinary field at the intersection of
+                        biology, physics, mathematics, computer science, and electronic engineering. It seeks to design
+                        artificial systems that mimic the neuro-biological architectures present in the nervous system.
+                    </p>
+
+                    <h3>The Origin and Evolution</h3>
+                    <p>The concept was introduced by Carver Mead in the late 1980s, referring to the use of
+                        very-large-scale integration (VLSI) systems containing electronic analog circuits to mimic
+                        neuro-biological architectures present in the nervous system. Today, it encompasses both
+                        hardware and software aspects, driving the next wave of <span class="highlight">Artificial
+                            Intelligence (AI)</span> efficiency.</p>
+
+                    <!-- Callout box -->
+                    <div class="callout-box">
+                        <i data-lucide="zap"></i>
+                        <div>
+                            <h4>Key Insight</h4>
+                            <p>Traditional von Neumann architectures separate memory and processing, leading to the "von
+                                Neumann bottleneck." Neuromorphic architectures co-locate memory and processing, just
+                                like biological neurons.</p>
+                        </div>
+                    </div>
+
+                    <h3>Spiking Neural Networks (SNNs)</h3>
+                    <p>Unlike traditional Artificial Neural Networks (ANNs) which operate on continuous values, SNNs
+                        communicate via discrete "spikes" of energy, making them event-driven. A neuron in an SNN only
+                        fires when its internal membrane potential reaches a specific threshold. This dramatically
+                        reduces power consumption, as energy is only used when a spike occurs.</p>
+                </article>
+
+                <aside class="article-sidebar">
+                    <div class="glass-card diagram-card">
+                        <h4>Neuron vs Silicon</h4>
+                        <div class="comparison-visual">
+                            <div class="stat-row">
+                                <span>Synapses</span>
+                                <div class="bar-bg">
+                                    <div class="bar biological" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-row">
+                                <span>Clock Speed</span>
+                                <div class="bar-bg">
+                                    <div class="bar silicon" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <div class="stat-row">
+                                <span>Efficiency</span>
+                                <div class="bar-bg">
+                                    <div class="bar biological" style="width: 95%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- SECTION 3: 3D Brain Simulation -->
+        <section id="brain-sim" class="three-section">
+            <div class="section-header">
+                <h2>Interactive Neuromorphic Neural Activity Simulator</h2>
+                <p>Rotate, zoom, and trigger neural cascades within a structurally mapped topology.</p>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="brain-3d-canvas"></canvas>
+                <div class="canvas-overlay control-panel glass-card">
+                    <h4>Telemetry</h4>
+                    <div class="metrics">
+                        <div>Active Nodes: <span id="active-nodes" class="cyan-text">145</span></div>
+                        <div>Spike Output: <span id="spike-output" class="purple-text">1.2 KHz</span></div>
+                    </div>
+                    <button class="btn sm-btn primary-btn" id="trigger-cascade-btn"><i data-lucide="zap"></i> Trigger
+                        Cascade</button>
+                    <p class="hint">Click & Drag to rotate • scroll to zoom</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Live SNN Simulator -->
+        <section id="snn-sim" class="simulator-section">
+            <div class="container">
+                <h2 class="section-title"><i data-lucide="network"></i> Live Spiking Neural Network Simulator</h2>
+                <div class="simulator-grid">
+                    <div class="sim-view glass-card">
+                        <canvas id="snn-canvas"></canvas>
+                    </div>
+                    <div class="sim-controls glass-card">
+                        <h3>SNN Parameters</h3>
+
+                        <div class="control-group">
+                            <label>Learning Rate (η)<span id="lr-val">0.05</span></label>
+                            <input type="range" id="sim-lr" min="0.01" max="0.5" step="0.01" value="0.05">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Firing Threshold <span id="thresh-val">0.7</span></label>
+                            <input type="range" id="sim-thresh" min="0.1" max="1.5" step="0.1" value="0.7">
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn primary-btn" id="btn-start-sim"><i data-lucide="play"></i> Start
+                                Simulation</button>
+                            <button class="btn outline-btn" id="btn-reset-sim"><i data-lucide="refresh-cw"></i>
+                                Reset</button>
+                        </div>
+
+                        <div class="sim-stats mt-4">
+                            <div class="stat-box">
+                                <div class="stat-label">Total Spikes</div>
+                                <div class="stat-value" id="total-spikes">0</div>
+                            </div>
+                            <div class="stat-box">
+                                <div class="stat-label">Avg Weight</div>
+                                <div class="stat-value" id="avg-weight">0.40</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: BCI Games Lab -->
+        <section id="bci-games" class="games-section">
+            <div class="container">
+                <div class="section-header center">
+                    <h2><i data-lucide="gamepad-2"></i> Brain-Computer Interface Games Lab</h2>
+                    <p>Experience real-time BCI paradigms and neuromorphic principles through interactive challenges.
+                    </p>
+                </div>
+
+                <div class="games-grid">
+                    <!-- Game 1 -->
+                    <div class="game-card glass-card" onclick="openGameModal(1)">
+                        <div class="game-icon"><i data-lucide="crosshair"></i></div>
+                        <h3>Train the Neuron</h3>
+                        <p>Simulate Hebbian learning by rapidly reinforcing synaptic pathways.</p>
+                        <span class="btn text-btn">Launch <i data-lucide="arrow-right"></i></span>
+                    </div>
+
+                    <!-- Game 2 -->
+                    <div class="game-card glass-card" onclick="openGameModal(2)">
+                        <div class="game-icon"><i data-lucide="bot"></i></div>
+                        <h3>Mind-Controlled Robot</h3>
+                        <p>Navigate a droid via simulated motor-cortex EEG wave interpretation.</p>
+                        <span class="btn text-btn">Launch <i data-lucide="arrow-right"></i></span>
+                    </div>
+
+                    <!-- Game 3 -->
+                    <div class="game-card glass-card" onclick="openGameModal(3)">
+                        <div class="game-icon"><i data-lucide="eye"></i></div>
+                        <h3>Pattern Recognition Request</h3>
+                        <p>Compare your visual processing speed against simulated SNN latency.</p>
+                        <span class="btn text-btn">Launch <i data-lucide="arrow-right"></i></span>
+                    </div>
+
+                    <!-- Game 4 -->
+                    <div class="game-card glass-card" onclick="openGameModal(4)">
+                        <div class="game-icon"><i data-lucide="git-merge"></i></div>
+                        <h3>SNN Builder</h3>
+                        <p>Construct a custom topology and visualize cascading potential.</p>
+                        <span class="btn text-btn">Launch <i data-lucide="arrow-right"></i></span>
+                    </div>
+
+                    <!-- Game 5 -->
+                    <div class="game-card glass-card" onclick="openGameModal(5)">
+                        <div class="game-icon"><i data-lucide="route"></i></div>
+                        <h3>Brain Maze</h3>
+                        <p>Traverse a dynamic cellular labyrinth that morphs based on your signals.</p>
+                        <span class="btn text-btn">Launch <i data-lucide="arrow-right"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Game Modal Wrapper -->
+        <div id="game-modal" class="modal-overlay hidden">
+            <div class="modal-content glass-card">
+                <button class="close-modal"><i data-lucide="x"></i></button>
+                <div id="game-container">
+                    <!-- Dynamic game loading here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: Neuromorphic Hardware -->
+        <section id="hardware" class="hardware-section">
+            <div class="container">
+                <h2 class="section-title"><i data-lucide="cpu"></i> Neuromorphic Hardware</h2>
+                <div class="cards-grid">
+                    <div class="info-card hover-glow">
+                        <h4>IBM TrueNorth</h4>
+                        <p>1 million neurons. 256 million synapses. Designed for extremely low power real-time cognitive
+                            computing.</p>
+                    </div>
+                    <div class="info-card hover-glow">
+                        <h4>Intel Loihi</h4>
+                        <p>Asynchronous spiking neural network chip supporting complex neural topologies and on-chip
+                            learning.</p>
+                    </div>
+                    <div class="info-card hover-glow">
+                        <h4>SpiNNaker</h4>
+                        <p>Massively parallel multicore computing architecture designed specifically to model large SNNs
+                            efficiently.</p>
+                    </div>
+                    <div class="info-card hover-glow">
+                        <h4>Memristors</h4>
+                        <p>Resistors with memory that naturally emulate synaptic weight updates at the physical hardware
+                            layer.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: Energy Efficiency -->
+        <section id="efficiency" class="energy-section">
+            <div class="container">
+                <div class="glass-card full-width">
+                    <h2 class="center">Power Efficiency Comparison</h2>
+                    <div class="chart-container">
+                        <!-- Custom CSS/JS animated horizontal bar chart -->
+                        <div class="power-bar" data-val="Megawatts">
+                            <span class="label">Supercomputer (AI Training)</span>
+                            <div class="bar-visual" style="width: 100%; background: #ef4444;"></div>
+                            <span class="value">~1-5 MW</span>
+                        </div>
+                        <div class="power-bar" data-val="250 Watts">
+                            <span class="label">Modern GPU (Inference)</span>
+                            <div class="bar-visual" style="width: 30%; background: #f59e0b;"></div>
+                            <span class="value">250 W</span>
+                        </div>
+                        <div class="power-bar" data-val="20 Watts">
+                            <span class="label cyan-text">Human Brain / Ideal SNN</span>
+                            <div class="bar-visual"
+                                style="width: 2%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8;"></div>
+                            <span class="value cyan-text">20 W</span>
+                        </div>
+                    </div>
+                    <p class="center mt-4">Neuromorphic processors aim to close the 5-order-of-magnitude energy gap
+                        between biological and artificial computation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: Applications -->
+        <section id="apps" class="apps-section">
+            <div class="container">
+                <h2 class="section-title"><i data-lucide="layers"></i> Applied Neuromorphic Systems</h2>
+                <div class="hex-grid">
+                    <div class="hex-card glass-card" onclick="openAppModal(1)">
+                        <i data-lucide="bot"></i>
+                        <h4>Robotics</h4>
+                    </div>
+                    <div class="hex-card glass-card" onclick="openAppModal(2)">
+                        <i data-lucide="activity"></i>
+                        <h4>Neuroprosthetics</h4>
+                    </div>
+                    <div class="hex-card glass-card" onclick="openAppModal(3)">
+                        <i data-lucide="smartphone"></i>
+                        <h4>Edge AI</h4>
+                    </div>
+                    <div class="hex-card glass-card" onclick="openAppModal(4)">
+                        <i data-lucide="eye"></i>
+                        <h4>Smart Sensors</h4>
+                    </div>
+                    <div class="hex-card glass-card" onclick="openAppModal(5)">
+                        <i data-lucide="car"></i>
+                        <h4>Autonomous UI</h4>
+                    </div>
+                    <div class="hex-card glass-card" onclick="openAppModal(6)">
+                        <i data-lucide="heart-pulse"></i>
+                        <h4>Healthcare</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 9: AI Learning Visualization -->
+        <section id="learning-viz" class="viz-section">
+            <div class="container">
+                <h2 class="section-title">Real-Time Synaptic Plasticity</h2>
+                <div class="glass-card viz-container">
+                    <canvas id="learning-canvas"></canvas>
+                    <div class="viz-overlay">
+                        <p>Modeling STDP (Spike-Time Dependent Plasticity)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SECTION 10: Control Center -->
+    <div id="global-control-panel" class="global-panel glass-card collapsed">
+        <div class="panel-header" id="toggle-panel">
+            <i data-lucide="settings"></i> System Modulators <i data-lucide="chevron-up" class="chevron"></i>
+        </div>
+        <div class="panel-body">
+            <div class="control-row">
+                <label>Global Density</label>
+                <input type="range" class="slider" min="10" max="100" value="50">
+            </div>
+            <div class="control-row">
+                <label>Theme Intensity</label>
+                <input type="range" class="slider" min="10" max="100" value="80">
+            </div>
+            <div class="control-row">
+                <label>Spontaneous Rate</label>
+                <input type="range" class="slider" min="0" max="10" value="2">
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-content border-top-glow">
+            <div class="brand">
+                <i data-lucide="brain-circuit" class="icon-lg purple-text"></i>
+                <h3>Neuromorphic Engineering Interactive Lab</h3>
+            </div>
+            <div class="author-info">
+                <p>Designed and Built by:</p>
+                <p class="highlight cyan-text">EDITORIAL ELECTRAS</p>                <p class="sub-text">Electronics and Computer Engineering</p>
+                <p class="sub-text">St Joseph's College of Engineering and Technology</p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Neuromorphic Research Collective. All sequences classified.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="main.js" defer></script>
+    <script>
+        // Init Lucide Icons instantly
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
