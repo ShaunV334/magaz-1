@@ -1,5 +1,27 @@
 // Neuromorphic System Logic
 
+// Mobile Menu Toggle
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    
+    if (mobileMenuToggle && navLinks) {
+        mobileMenuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            mobileMenuToggle.classList.toggle('active');
+        });
+        
+        // Close menu when a link is clicked
+        const links = navLinks.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                mobileMenuToggle.classList.remove('active');
+            });
+        });
+    }
+});
+
 // 1. Hero Particle Network Background
 function initHeroCanvas() {
     const canvas = document.getElementById('hero-canvas');
@@ -945,7 +967,7 @@ function initGame5(container) {
 
 // 6. Global Control Center
 function initControlCenter() {
-    const panel = document.getElementById('global-panel');
+    const panel = document.getElementById('global-control-panel');
     const toggle = document.getElementById('toggle-panel');
     if (toggle && panel) {
         toggle.addEventListener('click', () => {

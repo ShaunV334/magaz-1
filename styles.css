@@ -1065,3 +1065,730 @@ footer {
     font-size: 0.8rem;
     color: var(--c-text-muted);
 }
+
+/* ========== MOBILE RESPONSIVE STYLES ========== */
+
+/* Mobile Menu Toggle Button */
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 1001;
+}
+
+.mobile-menu-toggle span {
+    width: 24px;
+    height: 3px;
+    background: var(--c-white);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.mobile-menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(10px, 10px);
+}
+
+.mobile-menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* ========== Tablet (1200px and below) ========== */
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    .glass-nav {
+        padding: 1rem 1.5rem;
+    }
+
+    .glitch-text {
+        font-size: 3.5rem;
+    }
+
+    .sub-title {
+        font-size: 1.5rem;
+    }
+
+    .layout-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .diagram-card {
+        position: static;
+        margin-top: 2rem;
+    }
+
+    .simulator-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 1.5rem;
+    }
+
+    .sim-view {
+        height: 400px;
+    }
+
+    .hex-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+    }
+}
+
+/* ========== Mobile (768px and below) ========== */
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Navigation */
+    .glass-nav {
+        padding: 0.75rem 1rem;
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .mobile-menu-toggle {
+        display: flex;
+    }
+
+    .nav-brand {
+        gap: 0.5rem;
+        font-size: 1rem;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        background: rgba(7, 10, 19, 0.95);
+        backdrop-filter: blur(20px);
+        border-top: 1px solid var(--glass-border);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        z-index: 999;
+    }
+
+    .nav-links.active {
+        max-height: 300px;
+    }
+
+    .nav-links li {
+        border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 1rem;
+        color: var(--c-text-main);
+    }
+
+    .nav-links a:hover {
+        background: rgba(14, 165, 233, 0.1);
+    }
+
+    /* Hero Section */
+    .hero-content {
+        padding: 2rem 1.5rem;
+        margin: 0 1rem;
+    }
+
+    .badge {
+        font-size: 0.6rem;
+        padding: 0.3rem 0.8rem;
+    }
+
+    .glitch-text {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .sub-title {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-content p {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    section {
+        padding: 4rem 0;
+        min-height: auto;
+    }
+
+    /* Buttons */
+    .btn {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.85rem;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .outline-btn {
+        width: 100%;
+    }
+
+    /* Content Sections */
+    .section-title {
+        font-size: 1.5rem;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .section-title i {
+        width: 28px;
+        height: 28px;
+    }
+
+    .lead {
+        font-size: 1rem;
+    }
+
+    .article-content {
+        max-width: 100%;
+        padding: 1.5rem;
+    }
+
+    .article-content h3 {
+        margin-top: 1.5rem;
+    }
+
+    .callout-box {
+        gap: 1rem;
+        padding: 1rem;
+        flex-direction: column;
+    }
+
+    .callout-box i {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Canvas Sections */
+    .canvas-container {
+        height: 40vh;
+        border-radius: 12px;
+    }
+
+    .canvas-overlay {
+        position: static;
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    /* Grids */
+    .games-grid,
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .hex-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .hex-card {
+        padding: 2rem 1rem;
+        clip-path: none;
+        border-radius: 12px;
+    }
+
+    .hex-card i {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Game Cards */
+    .game-card {
+        gap: 0.75rem;
+    }
+
+    .game-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    /* Global Panel */
+    .global-panel {
+        width: calc(100% - 2rem);
+        left: 1rem;
+        bottom: 1rem;
+    }
+
+    /* Container */
+    .container {
+        padding: 0 1rem;
+    }
+
+    /* Comparison Chart */
+    .power-bar {
+        grid-template-columns: 120px 1fr 80px;
+        gap: 0.75rem;
+    }
+
+    .power-bar .label {
+        font-size: 0.75rem;
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+        font-size: 0.65rem;
+        bottom: 1rem;
+    }
+
+    /* Footer */
+    footer {
+        padding: 2rem 1rem;
+        margin-top: 2rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .author-info {
+        text-align: center;
+    }
+
+    .sub-text {
+        font-size: 0.85rem;
+    }
+
+    .copyright {
+        font-size: 0.75rem;
+        margin-top: 1rem;
+    }
+
+    /* Control Panel */
+    .sim-controls {
+        padding: 1.5rem;
+        gap: 1rem;
+    }
+
+    .sim-controls h3 {
+        font-size: 1.1rem;
+    }
+
+    .control-group label {
+        font-size: 0.75rem;
+    }
+
+    .stat-box {
+        padding: 0.75rem;
+    }
+
+    .stat-label {
+        font-size: 0.65rem;
+    }
+
+    .stat-value {
+        font-size: 1.25rem;
+    }
+
+    .action-buttons {
+        gap: 0.75rem;
+    }
+
+    .action-buttons .btn {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* ========== Small Mobile (480px and below) ========== */
+@media (max-width: 480px) {
+    html {
+        font-size: 13px;
+    }
+
+    .glass-nav {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .nav-brand {
+        font-size: 0.9rem;
+        gap: 0.25rem;
+    }
+
+    .brand-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .nav-links li {
+        border-bottom: 1px solid var(--glass-border);
+    }
+
+    .nav-links a {
+        padding: 0.75rem;
+        font-size: 0.85rem;
+    }
+
+    .hero-section {
+        min-height: 80vh;
+    }
+
+    .hero-content {
+        padding: 1.5rem 1rem;
+        margin: 0 0.5rem;
+        border-radius: 16px;
+    }
+
+    .badge {
+        font-size: 0.55rem;
+        padding: 0.25rem 0.6rem;
+        margin-bottom: 1rem;
+    }
+
+    .glitch-text {
+        font-size: 1.5rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .sub-title {
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .hero-content p {
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.8rem;
+        border-radius: 8px;
+    }
+
+    .btn i {
+        width: 16px;
+        height: 16px;
+    }
+
+    section {
+        padding: 2.5rem 0;
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+        gap: 0.4rem;
+        margin-bottom: 1rem;
+    }
+
+    .section-title i {
+        width: 24px;
+        height: 24px;
+    }
+
+    .container {
+        padding: 0 0.75rem;
+    }
+
+    .lead {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .glass-card {
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+    }
+
+    .article-content h3 {
+        font-size: 1.1rem;
+        margin-top: 1.25rem;
+    }
+
+    .article-content h3,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin-bottom: 0.75rem;
+    }
+
+    .callout-box {
+        gap: 0.75rem;
+        padding: 0.75rem;
+        margin: 1.5rem 0;
+    }
+
+    .callout-box i {
+        width: 20px;
+        height: 20px;
+    }
+
+    .callout-box h4 {
+        font-size: 0.9rem;
+    }
+
+    .callout-box p {
+        font-size: 0.8rem;
+    }
+
+    .canvas-container {
+        height: 35vh;
+        border-radius: 12px;
+    }
+
+    .canvas-overlay {
+        margin-top: 0.75rem;
+        width: 100%;
+    }
+
+    .control-panel {
+        padding: 1rem !important;
+        border-radius: 12px;
+    }
+
+    .control-panel h4 {
+        font-size: 0.85rem;
+    }
+
+    .metrics {
+        gap: 0.25rem;
+        font-size: 0.75rem;
+    }
+
+    .hint {
+        font-size: 0.65rem;
+        margin-top: 0.75rem;
+    }
+
+    .sm-btn {
+        padding: 0.35rem 0.8rem;
+        font-size: 0.75rem;
+    }
+
+    /* Grids */
+    .games-grid,
+    .cards-grid,
+    .hex-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .hex-card {
+        padding: 1.5rem 0.75rem;
+        border-radius: 12px;
+    }
+
+    .hex-card i {
+        width: 32px;
+        height: 32px;
+    }
+
+    .hex-card h4 {
+        font-size: 0.95rem;
+    }
+
+    .hex-card p {
+        font-size: 0.75rem;
+    }
+
+    /* Game Cards */
+    .game-card {
+        gap: 0.5rem;
+    }
+
+    .game-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .game-card h3 {
+        font-size: 1rem;
+    }
+
+    .game-card p {
+        font-size: 0.8rem;
+    }
+
+    .text-btn {
+        font-size: 0.8rem;
+    }
+
+    /* Simulator */
+    .simulator-grid {
+        height: auto;
+    }
+
+    .sim-view {
+        height: 300px;
+        border-radius: 12px;
+    }
+
+    .sim-controls {
+        padding: 1rem;
+        gap: 0.75rem;
+    }
+
+    .sim-controls h3 {
+        font-size: 1rem;
+    }
+
+    .control-group label {
+        font-size: 0.7rem;
+        gap: 0.25rem;
+    }
+
+    .control-group input[type=range] {
+        margin-top: 0.5rem;
+    }
+
+    .sim-stats {
+        gap: 0.5rem;
+        padding-top: 1rem;
+        flex-direction: row;
+    }
+
+    .stat-box {
+        padding: 0.6rem;
+        border-radius: 6px;
+    }
+
+    .stat-label {
+        font-size: 0.6rem;
+    }
+
+    .stat-value {
+        font-size: 1.1rem;
+        margin-top: 0.15rem;
+    }
+
+    .action-buttons {
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+    }
+
+    .action-buttons .btn {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.75rem;
+    }
+
+    /* Power Bar */
+    .power-bar {
+        grid-template-columns: 100px 1fr 70px;
+        gap: 0.5rem;
+    }
+
+    .power-bar .label,
+    .power-bar .value {
+        font-size: 0.75rem;
+    }
+
+    /* Global Panel */
+    .global-panel {
+        width: calc(100% - 1rem);
+        left: 0.5rem;
+        bottom: 0.5rem;
+    }
+
+    .panel-header {
+        padding: 0.75rem;
+    }
+
+    .panel-body {
+        padding: 1rem;
+    }
+
+    .control-row {
+        gap: 0.25rem;
+    }
+
+    /* Modal */
+    .modal-content {
+        width: 95%;
+        height: 85vh;
+        max-height: 90%;
+        padding: 1rem;
+    }
+
+    .game-header {
+        padding-bottom: 0.75rem;
+    }
+
+    .game-stats {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        font-size: 0.75rem;
+    }
+
+    /* Footer */
+    footer {
+        padding: 1.5rem 0.75rem;
+        margin-top: 1.5rem;
+    }
+
+    .footer-content {
+        gap: 0.75rem;
+    }
+
+    .sub-text {
+        font-size: 0.8rem;
+    }
+
+    .copyright {
+        font-size: 0.7rem;
+        margin-top: 0.75rem;
+    }
+
+    /* Viz */
+    .viz-container {
+        height: 300px;
+    }
+
+    .viz-overlay {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.75rem;
+    }
+
+    .close-modal {
+        top: 0.75rem;
+        right: 0.75rem;
+        padding: 0.4rem;
+    }
+}
